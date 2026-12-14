@@ -1,0 +1,9 @@
+.Collor-blue-button {
+    -fx-background-color: #14233B;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.Collor-blue-button:hover {
+    -fx-background-color: #1D4ED8;
+}

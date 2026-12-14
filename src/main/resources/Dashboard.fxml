@@ -1,131 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="$CONTROLLER_NAME$"
+            prefHeight="400.0" prefWidth="600.0" >
 
-<AnchorPane prefHeight="900.0" prefWidth="1440.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Dashboard.DashboardController">
-   <children>
-      <VBox minWidth="-Infinity" prefHeight="900.0" prefWidth="240.0" spacing="12.0" style="-fx-background-color: #14233B; -fx-border-color: #3B66A6; -fx-border-width: 0 0 2 0;">
-         <padding>
-            <Insets bottom="40.0" left="48.0" right="44.0" top="48.0" />
-         </padding>
-      </VBox>
-      <VBox layoutX="10.0" layoutY="10.0" prefHeight="873.0" prefWidth="220.0" spacing="2.0">
-         <children>
-            <Label prefHeight="40.0" prefWidth="220.0" style="-fx-text-fill: #FFFFFF; -fx-font-size: 28px; -fx-font-weight: bold;" text="STJERNESTØV" />
-            <Label prefHeight="19.0" prefWidth="220.0" style="-fx-text-fill: #B8D1F0; -fx-font-size: 13px; -fx-font-weight: bold; -fx-letter-spacing: 2px;" text="CLOUD" />
-            <Region prefHeight="41.0" prefWidth="222.0" />
-            <VBox prefHeight="193.0" prefWidth="220.0">
-               <children>
-                  <Text fill="#717988" strokeType="OUTSIDE" strokeWidth="0.0" text="OPERAÇÃO" wrappingWidth="208.08984375">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Text>
-                  <Region prefHeight="10.0" prefWidth="222.0" />
-                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" prefHeight="25.0" prefWidth="227.0" style="-fx-background-color: #14233B;" text="Dashboard" textFill="WHITE">
-                     <graphic>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Imagens/Dashboard.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" prefHeight="25.0" prefWidth="221.0" style="-fx-background-color: #14233B;" text="Máquinas Virtuais" textFill="WHITE">
-                     <graphic>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Imagens/MV.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" prefHeight="25.0" prefWidth="221.0" style="-fx-background-color: #14233B;" text="Templates" textFill="WHITE">
-                     <graphic>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Imagens/templete.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-                  <Region prefHeight="10.0" prefWidth="222.0" />
-                  <Text fill="#717988" strokeType="OUTSIDE" strokeWidth="0.0" text="ADMINISTRAÇÃO" wrappingWidth="207.08984375">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Text>
-                  <Region prefHeight="10.0" prefWidth="222.0" />
-                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" prefHeight="25.0" prefWidth="221.0" style="-fx-background-color: #14233B;" text="Chaves SSH" textFill="WHITE">
-                     <graphic>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Imagens/chave.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-                  <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" prefHeight="25.0" prefWidth="221.0" style="-fx-background-color: #14233B;" text="Configurações" textFill="WHITE">
-                     <graphic>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Imagens/Configurações.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-               </children>
-            </VBox>
-            <Region prefHeight="504.0" prefWidth="220.0" />
-            <HBox prefHeight="69.0" prefWidth="220.0">
-               <children>
-                  <StackPane prefHeight="54.0" prefWidth="65.0">
-                     <children>
-                        <Circle fill="DODGERBLUE" radius="25.0" stroke="BLACK" strokeType="INSIDE" />
-                        <Label text="A" textFill="WHITE">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </StackPane>
-                  <VBox prefHeight="36.0" prefWidth="100.0">
-                     <children>
-                        <Region prefHeight="17.0" prefWidth="100.0" />
-                        <Label text="Usuário" textFill="WHITE">
-                           <font>
-                              <Font size="13.0" />
-                           </font>
-                        </Label>
-                        <Region prefHeight="4.0" prefWidth="100.0" />
-                        <Text fill="#717988" strokeType="OUTSIDE" strokeWidth="0.0" text="Sessão ativa" />
-                     </children>
-                  </VBox>
-                  <StackPane prefHeight="69.0" prefWidth="53.0">
-                     <children>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@Imagens/sair.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </StackPane>
-               </children>
-            </HBox>
-         </children>
-      </VBox>
-   </children>
 </AnchorPane>

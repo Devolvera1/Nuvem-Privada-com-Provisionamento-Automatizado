@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="704.0" prefWidth="1386.0" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Dashboard.DashboardController">
+   <children>
+      <HBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <!-- Barra lateral esquerda -->
+            <VBox minWidth="240.0" prefWidth="264.0" style="-fx-background-color: #14233B; -fx-border-color: #3B66A6; -fx-border-width: 0 1 0 0;">
+               <padding>
+                  <Insets bottom="20.0" left="12.0" right="12.0" top="24.0" />
+               </padding>
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: #FFFFFF; -fx-font-size: 28px; -fx-font-weight: bold;" text="STJERNEST" />
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: #2563EB; -fx-font-size: 28px; -fx-font-weight: bold;" text="Ø" />
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-fill: #FFFFFF; -fx-font-size: 28px; -fx-font-weight: bold;" text="V" />
+                           </children>
+                           <VBox.margin>
+                              <Insets left="6.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <Label style="-fx-text-fill: #B8D1F0; -fx-font-size: 13px; -fx-font-weight: bold; -fx-letter-spacing: 2px;" text="CLOUD">
+                           <padding>
+                              <Insets left="6.0" />
+                           </padding>
+                        </Label>
+
+                        <Label style="-fx-text-fill: #717988; -fx-font-size: 11px; -fx-font-weight: bold;" text="OPERAÇÃO">
+                           <VBox.margin>
+                              <Insets left="8.0" top="28.0" />
+                           </VBox.margin>
+                        </Label>
+
+                        <Button fx:id="btnDashboard" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" onAction="#abrirDashboard" prefHeight="36.0" styleClass="Collor-blue-button" text="Dashboard" textFill="WHITE">
+                           <graphic>
+                              <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Imagens/Dashboard.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button fx:id="btnVMs" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" onAction="#abrirMaquinasVirtuais" prefHeight="36.0" styleClass="Collor-blue-button" text="Máquinas Virtuais" textFill="WHITE">
+                           <graphic>
+                              <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Imagens/MV.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button fx:id="btnTemplates" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" onAction="#abrirTemplates" prefHeight="36.0" styleClass="Collor-blue-button" text="Templates" textFill="WHITE">
+                           <graphic>
+                              <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Imagens/templete.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+
+                        <Label style="-fx-text-fill: #717988; -fx-font-size: 11px; -fx-font-weight: bold;" text="ADMINISTRAÇÃO">
+                           <VBox.margin>
+                              <Insets left="8.0" top="14.0" />
+                           </VBox.margin>
+                        </Label>
+
+                        <Button fx:id="btnSsh" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" onAction="#abrirChavesSsh" prefHeight="36.0" styleClass="Collor-blue-button" text="Chaves SSH" textFill="WHITE">
+                           <graphic>
+                              <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Imagens/chave.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Button fx:id="btnConfiguracoes" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" onAction="#abrirConfiguracoes" prefHeight="36.0" styleClass="Collor-blue-button" text="Configurações" textFill="WHITE">
+                           <graphic>
+                              <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Imagens/Configurações.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </VBox>
+
+                  <Region VBox.vgrow="ALWAYS" />
+
+                  <!-- Rodapé do usuário na sidebar -->
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <StackPane>
+                           <children>
+                              <Circle fill="#1d4ed8" radius="22.0" stroke="#1d4ed8" strokeType="INSIDE" />
+                              <Label fx:id="lblSidebarAvatar" text="A" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </StackPane>
+                        <VBox alignment="CENTER_LEFT" spacing="2.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label fx:id="lblSidebarUsuario" text="Usuário" textFill="WHITE">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                              </Label>
+                              <Text fill="#717988" strokeType="OUTSIDE" strokeWidth="0.0" text="Sessão ativa" />
+                           </children>
+                        </VBox>
+                        <Button fx:id="btnSair" mnemonicParsing="false" onAction="#sairSessao" styleClass="Collor-blue-button">
+                           <graphic>
+                              <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Imagens/sair.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <!-- Coluna principal -->
+            <VBox HBox.hgrow="ALWAYS">
+               <children>
+                  <HBox alignment="CENTER_LEFT" minHeight="56.0" prefHeight="56.0" spacing="16.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-width: 0 0 1 0;">
+                     <padding>
+                        <Insets left="24.0" right="24.0" />
+                     </padding>
+                     <children>
+                        <Label fx:id="lblTituloPagina" text="Dashboard" textFill="#172033">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Label fx:id="lblStatusProxmox" style="-fx-background-color: #f0fdf4; -fx-border-color: #bbf7d0; -fx-border-radius: 5px; -fx-background-radius: 5px; -fx-text-fill: #15803d; -fx-font-size: 12px;" text="Proxmox VE Status · Servidor">
+                           <padding>
+                              <Insets bottom="5.0" left="12.0" right="12.0" top="5.0" />
+                           </padding>
+                        </Label>
+
+                        <Separator orientation="VERTICAL" prefHeight="28.0" />
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <StackPane>
+                                 <children>
+                                    <Circle fill="#eff6ff" radius="18.0" stroke="#eff6ff" strokeType="INSIDE" />
+                                    <Label fx:id="lblTopAvatar" text="A" textFill="#1d4ed8">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
+                              <VBox alignment="CENTER_LEFT" spacing="1.0">
+                                 <children>
+                                    <Label fx:id="lblTopUsuario" text="Usuário" textFill="#172033">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="lblTopEmail" style="-fx-text-fill: #717988; -fx-font-size: 11px;" text="Usuário@infra.local" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+
+                  <AnchorPane fx:id="conteudoCentral" style="-fx-background-color: #F8FAFC;" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>
