@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="703.0" prefWidth="1040.0" style="-fx-background-color: #F7F9FC; -fx-font-family: 'Segoe UI', 'Arial', sans-serif;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Login.LoginController">
+   <children>
+      <HBox>
+         <children>
+            <VBox minWidth="360.0" prefWidth="480.0" spacing="12.0" style="-fx-background-color: #14233B; -fx-border-color: #3B66A6; -fx-border-width: 0 0 2 0;">
+               <padding>
+                  <Insets bottom="40.0" left="48.0" right="44.0" top="48.0" />
+               </padding>
+               <children>
+                  <Separator prefHeight="2.0" style="-fx-background-color: #3B66A6;" />
+
+                  <VBox spacing="2.0">
+                     <VBox.margin>
+                        <Insets top="16.0" />
+                     </VBox.margin>
+                     <children>
+                        <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 28px; -fx-font-weight: bold;" text="STJERNESTØV" />
+                        <Label style="-fx-text-fill: #B8D1F0; -fx-font-size: 13px; -fx-font-weight: bold; -fx-letter-spacing: 2px;" text="CLOUD" />
+                     </children>
+                  </VBox>
+
+                  <Region minHeight="48.0" VBox.vgrow="ALWAYS" />
+
+                  <VBox prefHeight="208.0" prefWidth="450.0" spacing="8.0">
+                     <children>
+                        <Label prefHeight="156.0" prefWidth="449.0" style="-fx-text-fill: #FFFFFF; -fx-font-size: 32px; -fx-font-weight: bold;" text="Provisionamento e gerenciamento de máquinas virtuais sobre Proxmox VE." wrapText="true" />
+                        <Label maxWidth="390.0" style="-fx-text-fill: #C4D6ED; -fx-font-size: 15px;" text="Crie VMs a partir de templates, aplique configurações Cloud-Init e acesse por chave SSH, sem sair da plataforma." wrapText="true">
+                           <VBox.margin>
+                              <Insets top="6.0" />
+                           </VBox.margin>
+                        </Label>
+                     </children>
+                  </VBox>
+
+                  <Region minHeight="48.0" VBox.vgrow="ALWAYS" />
+                  <HBox prefHeight="16.0" prefWidth="388.0">
+                     <children>
+      
+                        <Label style="-fx-text-fill: #96B2D4; -fx-font-size: 11px;" text="Ambiente: Produção" />
+                        <Region prefHeight="16.0" prefWidth="243.0" />
+                        <Label style="-fx-text-fill: #96B2D4; -fx-font-size: 11px;" text="v1.0.0" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" style="-fx-background-color: #F7F9FC;" HBox.hgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="40.0" left="64.0" right="64.0" top="48.0" />
+               </padding>
+               <children>
+                  <StackPane maxWidth="380.0" prefWidth="380.0">
+                     <children>
+                        <VBox fx:id="loginFormBox" spacing="18.0">
+                           <children>
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #17243B; -fx-font-size: 28px; -fx-font-weight: bold;" text="Acessar a plataforma" />
+                                    <Label style="-fx-text-fill: #6B7A94; -fx-font-size: 13px;" text="Use suas credenciais." wrapText="true" />
+                                 </children>
+                              </VBox>
+
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold;" text="Usuário ou e-mail *" />
+                                    <TextField fx:id="usernameField" prefHeight="46.0" promptText="admin@stjernestov.local" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 0 14 0 14; -fx-font-size: 13px;" />
+                                 </children>
+                              </VBox>
+
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold;" text="Senha" />
+                                    <PasswordField fx:id="passwordField" prefHeight="46.0" promptText="Digite sua senha" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 0 14 0 14; -fx-font-size: 13px;" />
+                                 </children>
+                              </VBox>
+
+                              <HBox alignment="CENTER_LEFT">
+                                 <children>
+                                    <CheckBox fx:id="rememberMeCheckbox" style="-fx-text-fill: #475569; -fx-font-size: 12px;" text="Lembrar usuário" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Hyperlink fx:id="forgotPasswordLink" onAction="#showRequestCodeView" style="-fx-text-fill: #225F9E; -fx-font-size: 12px;" text="Recuperar senha" />
+                                 </children>
+                              </HBox>
+
+                              <Label fx:id="loginFeedbackLabel" managed="false" style="-fx-text-fill: #B91C1C; -fx-font-size: 12px;" visible="false" wrapText="true" />
+
+                              <Button fx:id="loginButton" defaultButton="true" maxWidth="Infinity" onAction="#onLogin" prefHeight="46.0" style="-fx-background-color: #225F9E; -fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" text="Entrar" />
+
+                              <Separator>
+                                 <VBox.margin>
+                                    <Insets top="14.0" />
+                                 </VBox.margin>
+                              </Separator>
+
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@Imagens/security.png" />
+                                       </image>
+                                    </ImageView>
+                                    <Label style="-fx-text-fill: #6D7C8E; -fx-font-size: 12px;" text="Conexão segura com seu cluster Proxmox" wrapText="true" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox fx:id="mfaFormBox" managed="false" spacing="18.0" visible="false">
+                           <children>
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #17243B; -fx-font-size: 28px; -fx-font-weight: bold;" text="Verificação em duas etapas" />
+                                    <Label style="-fx-text-fill: #6B7A94; -fx-font-size: 13px;" text="Enviamos um código de 6 dígitos para o e-mail vinculado à sua conta." wrapText="true" />
+                                 </children>
+                              </VBox>
+
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold;" text="Código MFA (6 dígitos)" />
+                                    <TextField fx:id="mfaCodeField" prefHeight="46.0" promptText="Ex.: 123456" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 0 14 0 14; -fx-font-size: 13px;" />
+                                 </children>
+                              </VBox>
+
+                              <HBox alignment="CENTER_LEFT">
+                                 <children>
+                                    <Hyperlink onAction="#showLoginView" style="-fx-text-fill: #225F9E; -fx-font-size: 12px;" text="← Voltar para o login" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Hyperlink fx:id="resendMfaLink" onAction="#onResendMfaCode" style="-fx-text-fill: #225F9E; -fx-font-size: 12px;" text="Reenviar código" />
+                                 </children>
+                              </HBox>
+
+                              <Label fx:id="mfaFeedbackLabel" managed="false" style="-fx-font-size: 12px;" visible="false" wrapText="true" />
+
+                              <Button fx:id="verifyMfaButton" maxWidth="Infinity" onAction="#onVerifyMfa" prefHeight="46.0" style="-fx-background-color: #225F9E; -fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" text="Confirmar código e entrar" />
+
+                              <Separator>
+                                 <VBox.margin>
+                                    <Insets top="14.0" />
+                                 </VBox.margin>
+                              </Separator>
+
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@Imagens/security.png" />
+                                       </image>
+                                    </ImageView>
+                                    <Label style="-fx-text-fill: #6D7C8E; -fx-font-size: 12px;" text="Autenticação multifator protegida por código temporário" wrapText="true" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox fx:id="requestCodeBox" managed="false" spacing="18.0" visible="false">
+                           <children>
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #17243B; -fx-font-size: 28px; -fx-font-weight: bold;" text="Recuperar senha" />
+                                    <Label style="-fx-text-fill: #6B7A94; -fx-font-size: 13px;" text="Informe seu e-mail ou usuário para gerar um código de recuperação." wrapText="true" />
+                                 </children>
+                              </VBox>
+
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold;" text="E-mail ou usuário cadastrado" />
+                                    <TextField fx:id="recoveryIdentifierField" prefHeight="46.0" promptText="admin@stjernestov.local" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 0 14 0 14; -fx-font-size: 13px;" />
+                                 </children>
+                              </VBox>
+
+                              <HBox alignment="CENTER_LEFT">
+                                 <children>
+                                    <Hyperlink onAction="#showLoginView" style="-fx-text-fill: #225F9E; -fx-font-size: 12px;" text="← Voltar para o login" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Hyperlink onAction="#showResetPasswordView" style="-fx-text-fill: #225F9E; -fx-font-size: 12px;" text="Já tenho o código" />
+                                 </children>
+                              </HBox>
+
+                              <Label fx:id="requestFeedbackLabel" managed="false" style="-fx-font-size: 12px;" visible="false" wrapText="true" />
+
+                              <Button fx:id="sendCodeButton" maxWidth="Infinity" onAction="#onSendCode" prefHeight="46.0" style="-fx-background-color: #225F9E; -fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" text="Gerar código de recuperação" />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="resetPasswordBox" managed="false" spacing="14.0" visible="false">
+                           <children>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #17243B; -fx-font-size: 28px; -fx-font-weight: bold;" text="Nova senha" />
+                                    <Label style="-fx-text-fill: #6B7A94; -fx-font-size: 13px;" text="Informe o código de 6 dígitos e defina sua nova senha." wrapText="true" />
+                                 </children>
+                              </VBox>
+
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold;" text="E-mail ou usuário" />
+                                    <TextField fx:id="resetIdentifierField" prefHeight="42.0" promptText="admin@stjernestov.local" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 0 14 0 14; -fx-font-size: 13px;" />
+                                 </children>
+                              </VBox>
+
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold;" text="Código (6 dígitos)" />
+                                    <TextField fx:id="codeField" prefHeight="42.0" promptText="Ex.: 123456" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 0 14 0 14; -fx-font-size: 13px;" />
+                                 </children>
+                              </VBox>
+
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold;" text="Nova senha (mín. 8 caracteres)" />
+                                    <PasswordField fx:id="newPasswordField" prefHeight="42.0" promptText="Digite a nova senha" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 0 14 0 14; -fx-font-size: 13px;" />
+                                 </children>
+                              </VBox>
+
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold;" text="Confirmar nova senha" />
+                                    <PasswordField fx:id="confirmPasswordField" prefHeight="42.0" promptText="Repita a nova senha" style="-fx-background-color: #FFFFFF; -fx-border-color: #CBD5E1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 0 14 0 14; -fx-font-size: 13px;" />
+                                 </children>
+                              </VBox>
+
+                              <Hyperlink onAction="#showLoginView" style="-fx-text-fill: #225F9E; -fx-font-size: 12px;" text="← Voltar para o login" />
+
+                              <Label fx:id="resetFeedbackLabel" managed="false" style="-fx-font-size: 12px;" visible="false" wrapText="true" />
+
+                              <Button fx:id="confirmResetButton" maxWidth="Infinity" onAction="#onConfirmReset" prefHeight="46.0" style="-fx-background-color: #225F9E; -fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" text="Salvar nova senha" />
+                           </children>
+                        </VBox>
+
+                     </children>
+                  </StackPane>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</StackPane>
