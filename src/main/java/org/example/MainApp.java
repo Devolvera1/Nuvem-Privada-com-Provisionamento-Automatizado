@@ -19,7 +19,7 @@ public class MainApp extends Application {
         stage.setTitle("Stjernestøv Cloud - Login");
         stage.setScene(scene);
         stage.setMaximized(true);
-        stage.getIcons().add(new Image(getClass().getResourceAsStream("/imagens/Logo.jpeg")));
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/imagens/logo.png")));
         stage.show();
     }
 

@@ -1,9 +1,63 @@
-.Collor-blue-button {
-    -fx-background-color: #14233B;
-    -fx-text-fill: white;
+.root {
+    -fx-font-family: "System", "Segoe UI", "Arial", sans-serif;
+}
+.Collor-blue-button,
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-padding: 8px 12px;
     -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
-.Collor-blue-button:hover {
+.Collor-blue-button:hover,
+.nav-button:hover {
+    -fx-background-color: rgba(29, 78, 216, 0.22);
+    -fx-text-fill: #FFFFFF;
+}
+
+.Collor-blue-button:pressed,
+.nav-button:pressed {
     -fx-background-color: #1D4ED8;
+    -fx-text-fill: #FFFFFF;
+}
+
+.nav-button-active {
+    -fx-background-color: #1D4ED8;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.nav-button-active:hover {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+}
+
+.status-badge-online {
+    -fx-background-color: #F0FDF4;
+    -fx-border-color: #BBF7D0;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #15803D;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 5px 12px;
+}
+
+.status-badge-offline {
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: #FECACA;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #B91C1C;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 5px 12px;
 }

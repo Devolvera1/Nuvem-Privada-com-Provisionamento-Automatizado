@@ -2,9 +2,6 @@ package org.example.Login;
 
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Hyperlink;
@@ -13,10 +10,11 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import org.example.Dashboard.Dashboard;
+import org.example.PaginaPrincipal.PaginaPrincipal;
 import org.example.Services.PasswordRecoveryService;
+import org.example.Services.SessaoUsuario;
 
-import java.io.IOException;
+import java.util.prefs.Preferences;
 
 public class LoginController {
 
@@ -25,32 +23,60 @@ public class LoginController {
     private static final String COLOR_INFO = "#475569";
 
     private final PasswordRecoveryService service = new PasswordRecoveryService();
-    @FXML private VBox loginFormBox;
-    @FXML private VBox mfaFormBox;
-    @FXML private VBox requestCodeBox;
-    @FXML private VBox resetPasswordBox;
-    @FXML private TextField usernameField;
-    @FXML private PasswordField passwordField;
-    @FXML private CheckBox rememberMeCheckbox;
-    @FXML private Hyperlink forgotPasswordLink;
-    @FXML private Label loginFeedbackLabel;
-    @FXML private Button loginButton;
-    @FXML private TextField mfaCodeField;
-    @FXML private Hyperlink resendMfaLink;
-    @FXML private Label mfaFeedbackLabel;
-    @FXML private Button verifyMfaButton;
-    @FXML private TextField recoveryIdentifierField;
-    @FXML private Label requestFeedbackLabel;
-    @FXML private Button sendCodeButton;
-    @FXML private TextField resetIdentifierField;
-    @FXML private TextField codeField;
-    @FXML private PasswordField newPasswordField;
-    @FXML private PasswordField confirmPasswordField;
-    @FXML private Label resetFeedbackLabel;
-    @FXML private Button confirmResetButton;
+    @FXML
+    private VBox loginFormBox;
+    @FXML
+    private VBox mfaFormBox;
+    @FXML
+    private VBox requestCodeBox;
+    @FXML
+    private VBox resetPasswordBox;
+    @FXML
+    private TextField usernameField;
+    @FXML
+    private PasswordField passwordField;
+    @FXML
+    private CheckBox rememberMeCheckbox;
+    @FXML
+    private Hyperlink forgotPasswordLink;
+    @FXML
+    private Label loginFeedbackLabel;
+    @FXML
+    private Button loginButton;
+    @FXML
+    private TextField mfaCodeField;
+    @FXML
+    private Hyperlink resendMfaLink;
+    @FXML
+    private Label mfaFeedbackLabel;
+    @FXML
+    private Button verifyMfaButton;
+    @FXML
+    private TextField recoveryIdentifierField;
+    @FXML
+    private Label requestFeedbackLabel;
+    @FXML
+    private Button sendCodeButton;
+    @FXML
+    private TextField resetIdentifierField;
+    @FXML
+    private TextField codeField;
+    @FXML
+    private PasswordField newPasswordField;
+    @FXML
+    private PasswordField confirmPasswordField;
+    @FXML
+    private Label resetFeedbackLabel;
+    @FXML
+    private Button confirmResetButton;
 
     private String pendingMfaIdentifier;
     private String pendingMfaPassword;
+
+    @FXML
+    public void initialize() {
+        loadSavedUser();
+    }
 
     @FXML
     private void showLoginView() {
@@ -86,6 +112,19 @@ public class LoginController {
         updateDefaultButton(confirmResetButton);
     }
 
+    private void loadSavedUser() {
+        Preferences prefs = Preferences.userNodeForPackage(LoginController.class);
+        String savedUser = prefs.get("saved_username", "");
+
+        if (!savedUser.isEmpty()) {
+            usernameField.setText(savedUser);
+            if (rememberMeCheckbox != null) {
+                rememberMeCheckbox.setSelected(true);
+            }
+        }
+    }
+
+
     @FXML
     private void onLogin() {
         String identifier = usernameField.getText().trim();
@@ -105,6 +144,12 @@ public class LoginController {
                 return service.iniciarLoginMfa(identifier, password);
             }
         };
+        Preferences prefs = Preferences.userNodeForPackage(LoginController.class);
+        if (rememberMeCheckbox != null && rememberMeCheckbox.isSelected()) {
+            prefs.put("saved_username", identifier);
+        } else {
+            prefs.remove("saved_username");
+        }
 
         task.setOnSucceeded(e -> {
             loginButton.setDisable(false);
@@ -133,10 +178,11 @@ public class LoginController {
 
         runBackground(task);
     }
-    private void abrirTelaPrincipal(String usuario) {
+
+    private void abrirTelaPrincipal(String usuario, String email) {
         try {
             Stage stage = (Stage) verifyMfaButton.getScene().getWindow();
-            Dashboard.abrirDashboard(stage, usuario);
+            PaginaPrincipal.abrirDashboard(stage, usuario, email);
         } catch (Exception ex) {
             showFeedback(
                     mfaFeedbackLabel,
@@ -163,22 +209,23 @@ public class LoginController {
         showFeedback(mfaFeedbackLabel, "Verificando código...", COLOR_INFO);
 
         String usuarioAtual = pendingMfaIdentifier;
-        Task<Boolean> task = new Task<>() {
+        Task<SessaoUsuario> task = new Task<>() {
             @Override
-            protected Boolean call() throws Exception {
+            protected SessaoUsuario call() throws Exception {
                 return service.confirmarLoginMfa(usuarioAtual, codigo);
             }
         };
 
         task.setOnSucceeded(e -> {
             verifyMfaButton.setDisable(false);
-            if (Boolean.TRUE.equals(task.getValue())) {
+            SessaoUsuario sessao = task.getValue();
+            if (sessao != null) {
                 pendingMfaIdentifier = null;
                 pendingMfaPassword = null;
                 passwordField.clear();
                 showFeedback(mfaFeedbackLabel, "Login MFA confirmado! Redirecionando...", COLOR_SUCCESS);
 
-                abrirTelaPrincipal(usuarioAtual);
+                abrirTelaPrincipal(sessao.username(), sessao.email());
             } else {
                 showFeedback(mfaFeedbackLabel, "Código MFA inválido ou expirado.", COLOR_ERROR);
             }
@@ -191,6 +238,7 @@ public class LoginController {
 
         runBackground(task);
     }
+
 
     @FXML
     private void onResendMfaCode() {

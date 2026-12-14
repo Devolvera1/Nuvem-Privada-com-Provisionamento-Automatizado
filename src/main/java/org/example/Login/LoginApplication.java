@@ -17,7 +17,7 @@ public class LoginApplication extends Application {
 
         primaryStage.setTitle("Stjernestøv Cloud - Login");
         primaryStage.setScene(scene);
-        primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/imagens/logo.jpeg")));
+        primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("logo.png")));
         primaryStage.centerOnScreen();
         primaryStage.setMaximized(true);
         primaryStage.show();

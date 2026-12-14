@@ -83,7 +83,7 @@ public class PasswordRecoveryService {
         }
     }
 
-    public boolean confirmarLoginMfa(String identifier, String codigo) throws Exception {
+    public SessaoUsuario confirmarLoginMfa(String identifier, String codigo) throws Exception {
         String normalized = identifier.trim();
         String codigoHash = sha256(codigo.trim());
 
@@ -93,19 +93,21 @@ public class PasswordRecoveryService {
                 UsuarioRecord usuario = buscarUsuarioAtivo(conn, normalized);
                 if (usuario == null) {
                     conn.commit();
-                    return false;
+                    return null;
                 }
 
                 Integer mfaId = buscarCodigoMfaValido(conn, usuario.id(), codigoHash);
                 if (mfaId == null) {
                     conn.commit();
-                    return false;
+                    return null;
                 }
 
                 marcarCodigoMfaComoUsado(conn, mfaId);
                 atualizarUltimoAcesso(conn, usuario.id());
                 conn.commit();
-                return true;
+
+                String emailReal = usuario.email() != null ? usuario.email().trim() : "";
+                return new SessaoUsuario(usuario.username(), emailReal);
             } catch (Exception e) {
                 conn.rollback();
                 throw e;

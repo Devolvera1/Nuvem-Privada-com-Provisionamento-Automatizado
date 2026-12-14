@@ -15,7 +15,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="704.0" prefWidth="1386.0" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Dashboard.DashboardController">
+<AnchorPane prefHeight="704.0" prefWidth="1386.0" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.PaginaPrincipal.PaginaPrincipalController">
    <children>
       <HBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -58,7 +58,7 @@
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Button fx:id="btnVMs" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" onAction="#abrirMaquinasVirtuais" prefHeight="36.0" styleClass="Collor-blue-button" text="Máquinas Virtuais" textFill="WHITE">
+                        <Button fx:id="btnVMs" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" onAction="#abrirVMs" prefHeight="36.0" styleClass="Collor-blue-button" text="Máquinas Virtuais" textFill="WHITE">
                            <graphic>
                               <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -67,7 +67,7 @@
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Button fx:id="btnTemplates" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" onAction="#abrirTemplates" prefHeight="36.0" styleClass="Collor-blue-button" text="Templates" textFill="WHITE">
+                        <Button fx:id="btnTemplates" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="36.0" styleClass="Collor-blue-button" text="Templates" textFill="WHITE">
                            <graphic>
                               <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -83,7 +83,7 @@
                            </VBox.margin>
                         </Label>
 
-                        <Button fx:id="btnSsh" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" onAction="#abrirChavesSsh" prefHeight="36.0" styleClass="Collor-blue-button" text="Chaves SSH" textFill="WHITE">
+                        <Button fx:id="btnSsh" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="36.0" styleClass="Collor-blue-button" text="Chaves SSH" textFill="WHITE">
                            <graphic>
                               <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -92,7 +92,7 @@
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Button fx:id="btnConfiguracoes" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" onAction="#abrirConfiguracoes" prefHeight="36.0" styleClass="Collor-blue-button" text="Configurações" textFill="WHITE">
+                        <Button fx:id="btnConfiguracoes" alignment="BASELINE_LEFT" graphicTextGap="10.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="36.0" styleClass="Collor-blue-button" text="Configurações" textFill="WHITE">
                            <graphic>
                               <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
