@@ -61,3 +61,83 @@
     -fx-font-weight: 600;
     -fx-padding: 5px 12px;
 }
+
+.root-pane {
+    -fx-background-color: #F5F7FA;
+}
+
+.page-title {
+    -fx-text-fill: #172033;
+}
+
+.page-subtitle,
+.card-label,
+.card-meta {
+    -fx-text-fill: #64748B;
+}
+
+.card-meta {
+    -fx-font-size: 12px;
+}
+
+.section-title,
+.resource-label,
+.card-value {
+    -fx-text-fill: #172033;
+}
+
+.resource-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.resource-pct {
+    -fx-text-fill: #1D4ED8;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+}
+
+.btn-secondary {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #172033;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 0 14 0 14;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #F8FAFC;
+}
+
+.btn-primary {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 6px;
+    -fx-padding: 0 14 0 14;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.metric-bar .track {
+    -fx-background-color: #E2E8F0;
+    -fx-background-radius: 999px;
+}
+
+.metric-bar .bar {
+    -fx-background-color: #2563EB;
+    -fx-background-radius: 999px;
+    -fx-padding: 0;
+}
