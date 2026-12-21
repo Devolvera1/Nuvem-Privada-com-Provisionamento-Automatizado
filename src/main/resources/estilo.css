@@ -141,3 +141,42 @@
     -fx-background-radius: 999px;
     -fx-padding: 0;
 }
+
+.metric-bar {
+    -fx-pref-height: 6px;
+    -fx-min-height: 6px;
+    -fx-max-height: 6px;
+    -fx-background-color: transparent;
+}
+
+.metric-bar > .track {
+    -fx-background-color: #090D16;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-border-color: #263145;
+    -fx-border-width: 1px;
+    -fx-border-radius: 999px;
+}
+
+.metric-bar > .bar {
+    -fx-background-color: #38BDF8;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-padding: 0;
+}
+
+.metric-bar.bar-success > .bar {
+    -fx-background-color: #3FB950;
+}
+
+.metric-bar.bar-neutral > .bar {
+    -fx-background-color: #64748B;
+}
+
+.metric-bar.bar-warning > .bar {
+    -fx-background-color: #D29922;
+}
+
+.metric-bar.bar-danger > .bar {
+    -fx-background-color: #F85149;
+}

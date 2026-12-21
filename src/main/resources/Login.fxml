@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="703.0" prefWidth="1040.0" style="-fx-background-color: #F7F9FC; -fx-font-family: 'Segoe UI', 'Arial', sans-serif;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Login.LoginController">
+<StackPane prefHeight="703.0" prefWidth="1040.0" style="-fx-background-color: #F7F9FC; -fx-font-family: 'Segoe UI', 'Arial', sans-serif;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Login.LoginController">
    <children>
       <HBox>
          <children>
