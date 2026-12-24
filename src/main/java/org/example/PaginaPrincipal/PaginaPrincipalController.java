@@ -9,6 +9,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import org.example.VMs.VMsController;
+import org.example.VMs.VmItem;
+import org.example.VMsDetails.VMsDetailsController;
 
 import java.io.IOException;
 import java.util.List;
@@ -18,6 +21,8 @@ import java.util.stream.Stream;
 public class PaginaPrincipalController {
 
     private static final String ACTIVE_CLASS = "nav-button-active";
+    private static final String FXML_VMS = "/VMs.fxml";
+    private static final String FXML_VMS_DETAILS = "/VMsDetails.fxml";
 
     @FXML private Button btnDashboard;
     @FXML private Button btnVMs;
@@ -37,6 +42,8 @@ public class PaginaPrincipalController {
     @FXML private AnchorPane conteudoCentral;
 
     private List<Button> botoesNavegacao;
+    private int usuarioLogadoId = -1;
+    private String usuarioLogadoNome = "";
 
     @FXML
     public void initialize() {
@@ -58,7 +65,30 @@ public class PaginaPrincipalController {
 
     @FXML
     private void abrirVMs(ActionEvent event) {
-        navegarPara(btnVMs, "Máquinas Virtuais", "/VMs.fxml");
+        ativarBotao(btnVMs);
+        if (lblTituloPagina != null) {
+            lblTituloPagina.setText("Máquinas Virtuais");
+        }
+        VMsController controller = carregarTela(FXML_VMS);
+        if (controller != null) {
+            if (usuarioLogadoId > 0 || !usuarioLogadoNome.isBlank()) {
+                controller.setUsuarioLogado(usuarioLogadoId, usuarioLogadoNome);
+            }
+            controller.setOnDetalhesVmAction(this::abrirDetalhesVm);
+        }
+    }
+
+    private void abrirDetalhesVm(VmItem vm) {
+        ativarBotao(btnVMs);
+        if (lblTituloPagina != null) {
+            lblTituloPagina.setText("Detalhes da VM");
+        }
+        VMsDetailsController controller = carregarTela(FXML_VMS_DETAILS);
+        if (controller != null) {
+            controller.setOnVoltarAction(() -> abrirVMs(null));
+            controller.setOnVmExcluidaAction(() -> abrirVMs(null));
+            controller.carregarVm(vm, usuarioLogadoId);
+        }
     }
 
     @FXML
@@ -111,7 +141,7 @@ public class PaginaPrincipalController {
         }
     }
 
-    private void carregarTela(String caminhoFxml) {
+    private <T> T carregarTela(String caminhoFxml) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     Objects.requireNonNull(getClass().getResource(caminhoFxml), "FXML não encontrado: " + caminhoFxml)
@@ -126,13 +156,21 @@ public class PaginaPrincipalController {
             if (conteudoCentral != null) {
                 conteudoCentral.getChildren().setAll(view);
             }
+            return loader.getController();
         } catch (IOException e) {
             e.printStackTrace();
+            return null;
         }
     }
 
     public void atualizarSessaoUsuario(String nome, String email) {
+        atualizarSessaoUsuario(this.usuarioLogadoId, nome, email);
+    }
+
+    public void atualizarSessaoUsuario(int usuarioId, String nome, String email) {
+        this.usuarioLogadoId = usuarioId;
         String nomeExibicao = (nome != null && !nome.isBlank()) ? nome.trim() : "Usuário";
+        this.usuarioLogadoNome = nomeExibicao;
         String emailExibicao = (email != null) ? email.trim() : "";
         String iniciais = extrairIniciais(nomeExibicao);
         if (iniciais.isEmpty()) {

@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="648.0" prefWidth="1122.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.VMsDetails.VMsDetailsController">
+   <children>
+      <VBox spacing="18.0" stylesheets="@estilo.css" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="14.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Button fx:id="btnVoltar" mnemonicParsing="false" prefHeight="36.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 0 12 0 12; -fx-cursor: hand;" text="← Voltar" textFill="#172033">
+                     <font>
+                        <Font name="Arial Bold" size="12.0" />
+                     </font>
+                  </Button>
+                  <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Text fx:id="lblTituloVm" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="vm-page-title" text="—">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Text>
+                        <Text fx:id="lblSubtituloVm" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="vm-page-subtitle" text="Carregando dados da máquina virtual...">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </VBox>
+                  <Button fx:id="btnIniciar" mnemonicParsing="false" prefHeight="36.0" prefWidth="78.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand;" text="Iniciar" textFill="#172033">
+                     <font>
+                        <Font name="Arial Bold" size="12.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btnReiniciar" mnemonicParsing="false" prefHeight="36.0" prefWidth="78.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand;" text="Reiniciar" textFill="#172033">
+                     <font>
+                        <Font name="Arial Bold" size="12.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btnDesligar" mnemonicParsing="false" prefHeight="36.0" prefWidth="78.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand;" text="Desligar" textFill="#172033">
+                     <font>
+                        <Font name="Arial Bold" size="12.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btnExcluir" mnemonicParsing="false" prefHeight="36.0" prefWidth="78.0" style="-fx-background-color: #B91C1C; -fx-border-color: #B91C1C; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand;" text="Excluir" textFill="WHITE">
+                     <font>
+                        <Font name="Arial Bold" size="12.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btnAbrirConsole" mnemonicParsing="false" prefHeight="36.0" prefWidth="112.0" style="-fx-background-color: #2563EB; -fx-border-color: #2563EB; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand;" text="Abrir console" textFill="WHITE">
+                     <font>
+                        <Font name="Arial Bold" size="12.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
+            <HBox spacing="16.0" style="-fx-background-color: #F5F7FA;" styleClass="card, vm-table-card" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <VBox spacing="16.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <HBox spacing="16.0">
+                           <children>
+                              <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" HBox.hgrow="ALWAYS">
+                                 <padding>
+                                    <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Informações gerais" textFill="#172033">
+                                       <font>
+                                          <Font name="Arial Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <GridPane hgap="12.0" vgap="8.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints minWidth="120.0" prefWidth="135.0" />
+                                          <ColumnConstraints hgrow="ALWAYS" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <Label text="Nome" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblInfoNome" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="VMID" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblInfoVmid" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Sistema operacional" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblInfoSo" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Template de origem" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblInfoTemplate" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Nó Proxmox" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblInfoNode" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Endereço IP" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="5">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblInfoIp" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Criada em" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="6">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblInfoCriadaEm" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Usuário inicial" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="7">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblInfoUsuario" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </GridPane>
+                                 </children>
+                              </VBox>
+                              <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" HBox.hgrow="ALWAYS">
+                                 <padding>
+                                    <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Rede" textFill="#172033">
+                                       <font>
+                                          <Font name="Arial Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <GridPane hgap="12.0" vgap="8.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints minWidth="110.0" prefWidth="125.0" />
+                                          <ColumnConstraints hgrow="ALWAYS" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                          <RowConstraints vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                       <children>
+                                          <Label text="Interface" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblRedeInterface" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Bridge" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblRedeBridge" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Endereço IP" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblRedeIp" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Gateway" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblRedeGateway" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="MAC" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblRedeMac" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="Configuração" textFill="#64748b" GridPane.columnIndex="0" GridPane.rowIndex="5">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="lblRedeConfig" text="—" textFill="#172033" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                             <font>
+                                                <Font size="13.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </GridPane>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <VBox spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" styleClass="card">
+                           <padding>
+                              <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
+                           </padding>
+                           <children>
+                              <Label styleClass="section-title" text="Recursos">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <GridPane hgap="24.0" vgap="12.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <VBox spacing="8.0" GridPane.columnIndex="0">
+                                       <children>
+                                          <HBox alignment="CENTER_LEFT">
+                                             <children>
+                                                <Label styleClass="resource-label" text="CPU" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="lblCpuPct" styleClass="resource-pct" text="0%" />
+                                             </children>
+                                          </HBox>
+                                          <Label fx:id="lblCpuDetalhe" styleClass="card-meta" text="—" />
+                                          <ProgressBar fx:id="pbCpu" maxWidth="Infinity" prefHeight="6.0" progress="0.0" styleClass="metric-bar" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0" GridPane.columnIndex="1">
+                                       <children>
+                                          <HBox alignment="CENTER_LEFT">
+                                             <children>
+                                                <Label styleClass="resource-label" text="Memória RAM" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="lblRamPct" styleClass="resource-pct" text="0%" />
+                                             </children>
+                                          </HBox>
+                                          <Label fx:id="lblRamDetalhe" styleClass="card-meta" text="—" />
+                                          <ProgressBar fx:id="pbRam" maxWidth="Infinity" prefHeight="6.0" progress="0.0" styleClass="metric-bar" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0" GridPane.columnIndex="2">
+                                       <children>
+                                          <HBox alignment="CENTER_LEFT">
+                                             <children>
+                                                <Label styleClass="resource-label" text="Armazenamento" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="lblStoragePct" styleClass="resource-pct" text="—" />
+                                             </children>
+                                          </HBox>
+                                          <Label fx:id="lblStorageDetalhe" styleClass="card-meta" text="—" />
+                                          <ProgressBar fx:id="pbStorage" maxWidth="Infinity" prefHeight="6.0" progress="0.0" styleClass="metric-bar" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <VBox fx:id="painelLateral" prefWidth="280.0" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                     <padding>
+                        <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+                     </padding>
+                     <children>
+                        <Label text="Histórico de atividades" textFill="#172033">
+                           <font>
+                              <Font name="Arial Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0;" VBox.vgrow="ALWAYS">
+                           <content>
+                              <VBox fx:id="boxHistorico" spacing="12.0" style="-fx-background-color: transparent;" />
+                           </content>
+                        </ScrollPane>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
